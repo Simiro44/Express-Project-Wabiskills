@@ -41,7 +41,7 @@ npm start
 The terminal will print:
 ```
 Server running  →  http://localhost:3000
-Test route         →  http://localhost:3000/test
+Test route      →  http://localhost:3000/test
 ```
 
 Open `http://localhost:3000/` in your browser to view the home page, then click the **Go To Test (GET & POST)** button to go to `http://localhost:3000/test`.
