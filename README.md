@@ -1,4 +1,4 @@
-# Assignment 06 – Introduction to Express.js
+# Assignment 06 – Introduction to Express.js and Node.js
 
 **Wabi Skills · 9th Round Full Stack Development**  
 **Author:** Simiret Demise Gebretsadik
@@ -8,20 +8,21 @@
 ## Overview
 
 This project creates a web server using **Node.js** and **Express.js**.  
-It serves a clean HTML home page on `GET /` for browsers, returns `Welcome to WabiSkills 9th Round!` for API/test requests, provides an interactive testing UI on `GET /ui` (and `/ui.html`), and handles student registration on `POST /register`.
+It serves a clean HTML home page on `GET /` for browsers, returns `Welcome to WabiSkills 9th Round!` for API/test requests, provides an interactive testing html on `GET /test` (and `/test.html`), and handles student registration on `POST /register`.
 
 ---
 
 ## Project Structure
 
 ```
-Wabiskills-9th-Round-Full-Stack-Development-06-Express-Projects-Simiret-Demise/
+Express-Project-Wabiskills/
 ├── server.js         ← Express server, middleware, and routes
-├── index.html        ← Clean home page with project details and Test button
-├── ui.html           ← Interactive UI to test GET / and POST /register
+├── index.html        ← Clean home page with project details and Go To Test (GET & POST) button
+├── test.html         ← Interactive UI to test GET / and POST /register
 ├── package.json      ← Project metadata and dependencies
 ├── package-lock.json ← Dependency lockfile
 └── README.md         ← Project documentation
+└── photos(test)      ← Photos of test result 
 ```
 
 ---
@@ -40,10 +41,10 @@ npm start
 The terminal will print:
 ```
 Server running  →  http://localhost:3000
-Test UI         →  http://localhost:3000/ui
+Test route         →  http://localhost:3000/test
 ```
 
-Open `http://localhost:3000/` in your browser to view the home page, then click the **Test** button to go to `http://localhost:3000/ui`.
+Open `http://localhost:3000/` in your browser to view the home page, then click the **Go To Test (GET & POST)** button to go to `http://localhost:3000/test`.
 
 ---
 
@@ -64,7 +65,7 @@ app.use(express.urlencoded({ extended: true }));
 
 - `express.json()` parses incoming `application/json` request bodies into `req.body`.
 - `express.urlencoded({ extended: true })` parses form submissions into `req.body`.
-- CORS headers allow testing from both `http://localhost:3000/ui` and local `file://` pages.
+- CORS headers allow testing from both `http://localhost:3000/test` and local `file://` pages.
 
 ---
 
@@ -80,20 +81,20 @@ app.get('/', (req, res) => {
 });
 ```
 
-- When opened in a browser (`Accept: text/html`), serves `index.html` showing **Wabi Skills 9th Round Full Stack Development**, **Project 6 · Express and Node.js**, **Name: Simiret Demise Gebretsadik**, and a **Test** button linking to `/ui`.
+- When opened in a browser (`Accept: text/html`), serves `index.html` showing **Wabi Skills 9th Round Full Stack Development**, **Project 6 · Express and Node.js**, **Name: Simiret Demise Gebretsadik**, and a **Test** button linking to `/test`.
 - When called from the Test UI (`Accept: text/plain`) or `curl`, returns `Welcome to WabiSkills 9th Round!`.
 
 ---
 
-### 3. `GET /ui` & `GET /ui.html` (Test UI)
+### 3. `GET /test` & `GET /test.html` (test)
 
 ```js
-app.get(['/ui', '/ui.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'ui.html'));
+app.get(['/test', '/test.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'test.html'));
 });
 ```
 
-Serves `ui.html`, which displays clean, human-readable results for `GET /`, successful `POST /register` submissions, missing fields (`All fields are required`), and invalid emails (`Please provide a valid email address.`).
+Serves `test.html`, which displays clean, human-readable results for `GET /`, successful `POST /register` submissions, missing fields (`All fields are required`), and invalid emails (`Please provide a valid email address.`).
 
 ---
 
@@ -147,7 +148,7 @@ app.post('/register', (req, res) => {
 
 1. Start the server with `node server.js`.
 2. Visit `http://localhost:3000/` and click **Test**.
-3. On `http://localhost:3000/ui`:
+3. On `http://localhost:3000/test`:
    - Click **Send Request** under **Task 3 (`GET /`)** to see `Welcome to WabiSkills 9th Round!`.
    - Fill in **Full Name**, **Email**, and **Course** under **Task 4 (`POST /register`)** and click **Register Student** to see the formatted registration confirmation.
    - Leave any field blank to see `All fields are required`, or enter an invalid email to see `Please provide a valid email address.`.

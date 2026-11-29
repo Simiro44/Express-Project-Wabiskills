@@ -1,0 +1,29 @@
+{
+  "name": "express-project-wabiskills",
+  "version": "1.0.0",
+  "description": "Wabi Skills 9th Round Full Stack Development 06 Express.js Projects",
+  "keywords": [
+    "Express",
+    "Project"
+  ],
+  "homepage": "https://github.com/Simiro44/Express-Project-Wabiskills#readme",
+  "bugs": {
+    "url": "https://github.com/Simiro44/Express-Project-Wabiskills/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Simiro44/Express-Project-Wabiskills.git"
+  },
+  "license": "ISC",
+  "author": "Simiret Demise Gebretsadik",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {}
+}
